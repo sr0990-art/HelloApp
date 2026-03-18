@@ -1,15 +1,20 @@
-// UC1: Display Hello World
+import java.util.Scanner;
 
 public class HelloApp {
 
     public static void main(String[] args) {
 
-        if (args.length > 0) {
-            System.out.println("Hello " + args[0]);
-        } 
-        else {
-            System.out.println("Please provide your name as a command-line argument.");
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Enter your name: ");
+        String name = input.nextLine();
+
+        if (name.isEmpty()) {
+            name = "World";
         }
 
+        System.out.println("Hello, " + name + "!");
+
+        input.close();
     }
 }
